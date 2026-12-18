@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+Bare-metal toolchains: an ARM/RISC-V GCC or Clang cross toolchain for FreeRTOS and RIOT (make-based), and Zephyr's west + CMake flow with the Zephyr SDK. QEMU is the verification target for everything — no physical boards in the build loop. Linux and seL4 are cross-referenced from bobos (refs/linux, refs/sel4) and are NOT rebuilt or duplicated here.
+
+## Build order (against the pinned references)
+1. `libs/freertos-kernel` (pick one reference port — POSIX/Linux simulator first, then an ARM Cortex-M QEMU port). 2. `libs/riot` (`make BOARD=native` first, then a QEMU board). 3. `libs/zephyr` last (`west build -b qemu_x86 samples/hello_world` pattern) — its SDK provisioning is the heaviest.
+
+## Entry points
+FreeRTOS: the port's own Makefile/CMake demo entry. RIOT: `make -C examples/hello-world BOARD=native`. Zephyr: `west build` inside a west workspace initialized from the pin.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Boot evidence per kernel: each reference boots under QEMU (or the native simulator) and reaches its shell/hello-world output, captured in the log. 3. A tick/scheduling sanity: the same two-task ping-pong on each kernel with timings recorded — comparable numbers, honestly labelled as emulation numbers.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
