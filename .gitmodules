@@ -1,0 +1,9 @@
+[submodule "libs/freertos-kernel"]
+	path = libs/freertos-kernel
+	url = https://github.com/FreeRTOS/FreeRTOS-Kernel.git
+[submodule "libs/zephyr"]
+	path = libs/zephyr
+	url = https://github.com/zephyrproject-rtos/zephyr.git
+[submodule "libs/riot"]
+	path = libs/riot
+	url = https://github.com/RIOT-OS/RIOT.git
